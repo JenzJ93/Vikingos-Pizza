@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+venv/
+dist/
+build/
+.vscode/
+.idea/
+*.log
+debug.log
+.DS_Store
+Thumbs.db
