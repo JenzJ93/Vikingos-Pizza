@@ -1,1570 +1,222 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Vikingos Pizza</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-scroll-behavior:smooth;
-font-family:'Montserrat',sans-serif;
-}
-
-body{
-background:#050505;
-color:white;
-overflow-x:hidden;
-}
-
-/* =========================================
-NAVBAR
-========================================= */
-
-header{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-z-index:999;
-background:#000;
-border-bottom:2px solid #ff7a00;
-}
-
-.container{
-width:95%;
-max-width:1400px;
-margin:auto;
-}
-
-.navbar{
-height:90px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.logo{
-display:flex;
-align-items:center;
-gap:15px;
-}
-
-.logo img{
-width:75px;
-height:75px;
-object-fit:contain;
-border-radius:50%;
-}
-
-.logo h2{
-font-size:22px;
-font-weight:900;
-color:#ff7a00;
-}
-
-.menu{
-display:flex;
-gap:35px;
-align-items:center;
-}
-
-.menu a{
-color:white;
-text-decoration:none;
-font-size:14px;
-font-weight:600;
-transition:.3s;
-}
-
-.menu a:hover{
-color:#ff7a00;
-}
-
-.nav-right{
-display:flex;
-align-items:center;
-gap:20px;
-}
-
-.phone{
-font-size:14px;
-font-weight:700;
-line-height:1.4;
-}
-
-.order-btn{
-background:#ff7a00;
-padding:14px 28px;
-border-radius:10px;
-font-weight:800;
-border:none;
-color:white;
-cursor:pointer;
-transition:.3s;
-}
-
-.order-btn:hover{
-transform:translateY(-3px);
-}
-
-/* =========================================
-HERO
-========================================= */
-
-.hero{
-min-height:100vh;
-display:flex;
-align-items:center;
-background:
-linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.8)),
-url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600');
-background-size:cover;
-background-position:center;
-padding-top:100px;
-}
-
-.hero-content{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:60px;
-align-items:center;
-}
-
-.hero-text h1{
-font-size:72px;
-line-height:1;
-font-weight:900;
-margin-bottom:25px;
-}
-
-.hero-text span{
-color:#ff7a00;
-}
-
-.hero-text p{
-font-size:18px;
-color:#ccc;
-line-height:1.8;
-margin-bottom:35px;
-}
-
-.hero-buttons{
-display:flex;
-gap:20px;
-flex-wrap:wrap;
-}
-
-.hero-btn{
-padding:18px 35px;
-border:none;
-border-radius:12px;
-font-weight:800;
-cursor:pointer;
-font-size:15px;
-}
-
-.primary{
-background:#ff7a00;
-color:white;
-}
-
-.secondary{
-background:#111;
-color:white;
-border:1px solid #333;
-}
-
-.hero-image img{
-width:100%;
-animation:float 4s ease-in-out infinite;
-}
-
-@keyframes float{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-20px)}
-}
-
-/* =========================================
-MENU
-========================================= */
-
-.menu-section{
-padding:120px 0;
-background:#0a0a0a;
-}
-
-.section-title{
-text-align:center;
-margin-bottom:70px;
-}
-
-.section-title h2{
-font-size:60px;
-font-weight:900;
-}
-
-.section-title span{
-color:#ff7a00;
-}
-
-.section-title p{
-margin-top:15px;
-color:#aaa;
-}
-
-.products-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:30px;
-}
-
-.product-card{
-background:#111;
-border-radius:22px;
-overflow:hidden;
-transition:.4s;
-border:1px solid #1f1f1f;
-position:relative;
-}
-
-.product-card:hover{
-transform:translateY(-10px);
-}
-
-.product-image{
-height:250px;
-overflow:hidden;
-}
-
-.product-image img{
-width:100%;
-height:100%;
-object-fit:cover;
-transition:.4s;
-}
-
-.product-card:hover img{
-transform:scale(1.1);
-}
-
-.product-content{
-padding:25px;
-}
-
-.product-content h3{
-font-size:26px;
-margin-bottom:10px;
-}
-
-.product-content p{
-color:#aaa;
-line-height:1.6;
-margin-bottom:20px;
-}
-
-.price{
-font-size:34px;
-font-weight:900;
-color:#ff7a00;
-margin-bottom:20px;
-}
-
-.product-buttons{
-display:flex;
-gap:15px;
-}
-
-.product-buttons button{
-flex:1;
-padding:14px;
-border:none;
-border-radius:10px;
-font-weight:700;
-cursor:pointer;
-}
-
-.details-btn{
-background:#222;
-color:white;
-}
-
-.cart-btn{
-background:#ff7a00;
-color:white;
-}
-
-.added-message{
-position:absolute;
-top:20px;
-right:20px;
-background:#00c853;
-padding:10px 18px;
-border-radius:12px;
-font-size:13px;
-font-weight:800;
-opacity:0;
-transform:translateY(-20px);
-transition:.4s;
-}
-
-.added-message.show{
-opacity:1;
-transform:translateY(0);
-}
-
-/* =========================================
-PROMOCIONES
-========================================= */
-
-.promo-section{
-padding:120px 0;
-background:#050505;
-}
-
-.promo-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-gap:30px;
-}
-
-.promo-card{
-background:#111;
-border-radius:24px;
-overflow:hidden;
-border:1px solid #1f1f1f;
-position:relative;
-transition:.4s;
-}
-
-.promo-card:hover{
-transform:translateY(-10px);
-}
-
-.promo-card img{
-width:100%;
-height:260px;
-object-fit:cover;
-}
-
-.promo-badge{
-position:absolute;
-top:20px;
-left:20px;
-background:#ff7a00;
-padding:10px 18px;
-border-radius:50px;
-font-size:12px;
-font-weight:800;
-}
-
-.promo-info{
-padding:30px;
-}
-
-.promo-info h3{
-font-size:36px;
-margin-bottom:15px;
-}
-
-.promo-info p{
-color:#bbb;
-line-height:1.7;
-margin-bottom:20px;
-}
-
-.old-price{
-text-decoration:line-through;
-color:#777;
-font-size:20px;
-margin-bottom:5px;
-}
-
-.promo-price{
-font-size:42px;
-font-weight:900;
-color:#ff7a00;
-margin-bottom:25px;
-}
-
-/* =========================================
-VIDEO
-========================================= */
-
-.video-section{
-padding:120px 0;
-background:#0a0a0a;
-}
-
-.video-container{
-position:relative;
-width:100%;
-padding-bottom:56.25%;
-height:0;
-overflow:hidden;
-border-radius:25px;
-border:2px solid #ff7a00;
-box-shadow:0 0 30px rgba(255,122,0,.25);
-}
-
-.video-container iframe{
-position:absolute;
-top:0;
-left:0;
-width:100%;
-height:100%;
-border:none;
-}
-
-/* =========================================
-CONTACTO
-========================================= */
-
-.contact{
-padding:120px 0;
-background:#050505;
-}
-
-.contact-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:50px;
-}
-
-.contact-form,
-.contact-info{
-background:#111;
-padding:40px;
-border-radius:24px;
-}
-
-.contact-form h2{
-font-size:55px;
-margin-bottom:20px;
-}
-
-.contact-form span{
-color:#ff7a00;
-}
-
-.contact-form form{
-display:flex;
-flex-direction:column;
-gap:20px;
-margin-top:30px;
-}
-
-.contact-form input,
-.contact-form textarea{
-background:#181818;
-border:none;
-padding:18px;
-border-radius:12px;
-color:white;
-}
-
-.contact-form button{
-background:#ff7a00;
-padding:18px;
-border:none;
-border-radius:12px;
-font-weight:800;
-color:white;
-cursor:pointer;
-}
-
-.contact-item{
-background:#181818;
-padding:20px;
-border-radius:14px;
-margin-bottom:20px;
-line-height:1.8;
-}
-
-.contact-map iframe{
-width:100%;
-height:250px;
-border:none;
-border-radius:20px;
-}
-
-/* =========================================
-FOOTER
-========================================= */
-
-footer{
-padding:40px 0;
-text-align:center;
-background:#000;
-border-top:2px solid #ff7a00;
-color:#aaa;
-}
-
-/* =========================================
-CARRITO
-========================================= */
-
-.floating-cart{
-position:fixed;
-right:25px;
-bottom:25px;
-width:75px;
-height:75px;
-background:#ff7a00;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:30px;
-cursor:pointer;
-z-index:999;
-}
-
-.floating-cart span{
-position:absolute;
-top:-5px;
-right:-5px;
-background:white;
-color:black;
-width:30px;
-height:30px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:13px;
-font-weight:800;
-}
-
-.cart-sidebar{
-position:fixed;
-top:0;
-right:-450px;
-width:420px;
-height:100vh;
-background:#111;
-z-index:9999;
-transition:.4s;
-display:flex;
-flex-direction:column;
-border-left:2px solid #ff7a00;
-}
-
-.cart-sidebar.active{
-right:0;
-}
-
-.cart-header{
-padding:25px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #222;
-}
-
-.close-cart{
-background:none;
-border:none;
-color:white;
-font-size:22px;
-cursor:pointer;
-}
-
-.cart-items{
-flex:1;
-overflow-y:auto;
-padding:20px;
-}
-
-.cart-item{
-display:flex;
-gap:15px;
-background:#181818;
-padding:15px;
-border-radius:16px;
-margin-bottom:18px;
-align-items:center;
-}
-
-.cart-item img{
-width:80px;
-height:80px;
-object-fit:cover;
-border-radius:12px;
-}
-
-.cart-info{
-flex:1;
-}
-
-.cart-price{
-color:#ff7a00;
-font-weight:800;
-margin-top:8px;
-}
-
-.quantity-controls{
-display:flex;
-align-items:center;
-gap:10px;
-margin-top:10px;
-}
-
-.quantity-controls button{
-width:28px;
-height:28px;
-border:none;
-border-radius:8px;
-background:#ff7a00;
-color:white;
-font-weight:800;
-cursor:pointer;
-}
-
-.remove-btn{
-background:red !important;
-}
-
-.cart-footer{
-padding:25px;
-border-top:1px solid #222;
-}
-
-.cart-total{
-font-size:28px;
-font-weight:900;
-margin-bottom:20px;
-color:#ff7a00;
-}
-
-.checkout-btn{
-width:100%;
-padding:18px;
-background:#ff7a00;
-border:none;
-border-radius:14px;
-font-weight:800;
-color:white;
-cursor:pointer;
-}
-
-.empty-cart{
-text-align:center;
-color:#888;
-margin-top:50px;
-}
-
-/* =========================================
-CHECKOUT
-========================================= */
-
-.checkout-modal,
-.success-modal{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.85);
-display:none;
-align-items:center;
-justify-content:center;
-z-index:10000;
-padding:20px;
-}
-
-.checkout-modal.active,
-.success-modal.active{
-display:flex;
-}
-
-.checkout-content,
-.success-content{
-background:#111;
-width:100%;
-max-width:600px;
-padding:35px;
-border-radius:24px;
-text-align:center;
-}
-
-.checkout-content form{
-display:flex;
-flex-direction:column;
-gap:18px;
-}
-
-.checkout-content input,
-.checkout-content textarea,
-.checkout-content select{
-background:#1a1a1a;
-border:none;
-padding:18px;
-border-radius:12px;
-color:white;
-}
-
-.pay-btn,
-.back-home-btn{
-background:#ff7a00;
-padding:18px;
-border:none;
-border-radius:14px;
-font-weight:800;
-color:white;
-cursor:pointer;
-width:100%;
-margin-top:15px;
-}
-
-.success-icon{
-font-size:90px;
-margin-bottom:20px;
-}
-
-.success-content h2{
-font-size:42px;
-margin-bottom:20px;
-color:#ff7a00;
-}
-
-/* =========================================
-RESPONSIVE
-========================================= */
-
-@media(max-width:1000px){
-
-.hero-content,
-.contact-grid{
-grid-template-columns:1fr;
-}
-
-.hero-text h1{
-font-size:48px;
-}
-
-.section-title h2{
-font-size:42px;
-}
-
-.menu{
-display:none;
-}
-
-}
-
-@media(max-width:500px){
-
-.cart-sidebar{
-width:100%;
-}
-
-.hero-text h1{
-font-size:38px;
-}
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vikingos Pizza | Pedidos en Línea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
 
 <header>
-
-<div class="container navbar">
-
-<div class="logo">
-
-<img src="./logo.png" alt="Logo">
-
-<h2>VIKINGOS</h2>
-
-</div>
-
-<nav class="menu">
-
-<a href="#inicio">INICIO</a>
-<a href="#menu">MENÚ</a>
-<a href="#promos">PROMOS</a>
-<a href="#video">VIDEO</a>
-<a href="#contacto">CONTACTO</a>
-
-</nav>
-
-<div class="nav-right">
-
-<div class="phone">
-📞 Pídelo ahora<br>
-300 316 35 21
-</div>
-
-<button class="order-btn">
-ORDENAR
-</button>
-
-</div>
-
-</div>
-
+  <div class="container navbar">
+    <div class="logo">
+      <img src="./logo.png" alt="Logo Vikingos Pizza">
+      <h2>VIKINGOS</h2>
+    </div>
+    <nav class="menu">
+      <a href="#inicio">INICIO</a>
+      <a href="#menu">MENÚ</a>
+      <a href="#promos">PROMOS</a>
+      <a href="#video">VIDEO</a>
+      <a href="#contacto">CONTACTO</a>
+    </nav>
+    <div class="nav-right">
+      <div class="phone">
+        📞 Pídelo ahora<br>
+        300 316 35 21
+      </div>
+      <a href="#menu" class="order-btn" style="text-decoration:none;">ORDENAR</a>
+    </div>
+  </div>
 </header>
 
-<!-- CARRITO -->
-
-<div class="floating-cart" onclick="toggleCart()">
-
-🛒
-
-<span id="cartCount">
-0
-</span>
-
+<!-- CARRITO FLOTANTE Y LATERAL -->
+<div class="floating-cart" id="floatingCartBtn" title="Abrir carrito">
+  🛒
+  <span id="cartCount">0</span>
 </div>
 
 <div class="cart-sidebar" id="cartSidebar">
-
-<div class="cart-header">
-
-<h2>🛒 Tu Carrito</h2>
-
-<button class="close-cart" onclick="toggleCart()">
-✖
-</button>
-
-</div>
-
-<div class="cart-items" id="cartItems">
-
-<p class="empty-cart">
-Tu carrito está vacío
-</p>
-
-</div>
-
-<div class="cart-footer">
-
-<div class="cart-total">
-TOTAL: <span id="cartTotal">$0</span>
-</div>
-
-<button class="checkout-btn" onclick="openCheckout()">
-FINALIZAR COMPRA
-</button>
-
-</div>
-
+  <div class="cart-header">
+    <h2>🛒 Tu Carrito</h2>
+    <button class="close-cart" id="closeCartBtn">✖</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart">Tu carrito está vacío</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-breakdown">
+      <div class="breakdown-row"><span>Subtotal:</span><strong id="cartSubtotal">$0</strong></div>
+      <div class="breakdown-row"><span>Domicilio (Gratis ≥ $60.000):</span><strong id="cartShipping">$0</strong></div>
+    </div>
+    <div class="cart-total">
+      TOTAL: <span id="cartTotal">$0</span>
+    </div>
+    <button class="checkout-btn" id="openCheckoutBtn">FINALIZAR COMPRA</button>
+  </div>
 </div>
 
 <!-- HERO -->
-
 <section class="hero" id="inicio">
-
-<div class="container hero-content">
-
-<div class="hero-text">
-
-<h1>
-LAS MEJORES
-<span>PIZZAS Y COMIDAS</span>
-DE SOACHA
-</h1>
-
-<p>
-Ingredientes frescos y sabor único.
-</p>
-
-<div class="hero-buttons">
-
-<button class="hero-btn primary">
-ORDENAR AHORA
-</button>
-
-<button class="hero-btn secondary">
-DOMICILIOS
-</button>
-
-</div>
-
-</div>
-
-<div class="hero-image">
-
-<img src="https://pngimg.com/uploads/pizza/pizza_PNG44095.png">
-
-</div>
-
-</div>
-
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>LAS MEJORES <span>PIZZAS Y COMIDAS</span> DE SOACHA</h1>
+      <p>Ingredientes frescos, masa artesanal y entrega rápida directo a tu puerta.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="hero-btn primary" style="text-decoration:none;">ORDENAR AHORA</a>
+        <a href="#contacto" class="hero-btn secondary" style="text-decoration:none;">DOMICILIOS</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://pngimg.com/uploads/pizza/pizza_PNG44095.png" alt="Pizza Vikingos">
+    </div>
+  </div>
 </section>
 
-<!-- MENÚ -->
-
+<!-- MENÚ CON FILTROS (HU-02 y HU-04) -->
 <section class="menu-section" id="menu">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>
-NUESTRO
-<span>MENÚ</span>
-</h2>
-
-<p>
-Explora nuestras especialidades
-</p>
-
-</div>
-
-<div class="products-grid">
-
-<!-- PRODUCTO -->
-
-<div class="product-card">
-
-<div class="added-message">
-✔ Agregado
-</div>
-
-<div class="product-image">
-<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900">
-</div>
-
-<div class="product-content">
-
-<h3>Pizza Vikinga</h3>
-
-<p>
-Pepperoni, jamón y queso mozzarella.
-</p>
-
-<div class="price">
-$33.900
-</div>
-
-<div class="product-buttons">
-
-<button class="details-btn">
-DETALLE
-</button>
-
-<button class="cart-btn"
-onclick="addToCart(this,'Pizza Vikinga',33900,'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900')">
-AGREGAR
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="product-card">
-
-<div class="added-message">
-✔ Agregado
-</div>
-
-<div class="product-image">
-<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900">
-</div>
-
-<div class="product-content">
-
-<h3>Hamburguesa BBQ</h3>
-
-<p>
-Carne artesanal y salsa BBQ.
-</p>
-
-<div class="price">
-$24.900
-</div>
-
-<div class="product-buttons">
-
-<button class="details-btn">
-DETALLE
-</button>
-
-<button class="cart-btn"
-onclick="addToCart(this,'Hamburguesa BBQ',24900,'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900')">
-AGREGAR
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="product-card">
-
-<div class="added-message">
-✔ Agregado
-</div>
-
-<div class="product-image">
-<img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=900">
-</div>
-
-<div class="product-content">
-
-<h3>Coca-Cola 1.5L</h3>
-
-<p>
-Gaseosa fría para acompañar.
-</p>
-
-<div class="price">
-$8.900
-</div>
-
-<div class="product-buttons">
-
-<button class="details-btn">
-DETALLE
-</button>
-
-<button class="cart-btn"
-onclick="addToCart(this,'Coca-Cola 1.5L',8900,'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=900')">
-AGREGAR
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
+  <div class="container">
+    <div class="section-title">
+      <h2>NUESTRO <span>MENÚ</span></h2>
+      <p>Filtra por categoría y personaliza el tamaño y tipo de masa</p>
+      <div class="category-filters" id="categoryFilters">
+        <button class="filter-btn active" data-category="Todas">Todas</button>
+        <button class="filter-btn" data-category="Clásicas">Clásicas</button>
+        <button class="filter-btn" data-category="Gourmet">Gourmet</button>
+        <button class="filter-btn" data-category="Combos">Combos</button>
+        <button class="filter-btn" data-category="Bebidas">Bebidas</button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
 </section>
 
 <!-- PROMOS -->
-
 <section class="promo-section" id="promos">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>
-PROMOCIONES
-<span>VIKINGOS</span>
-</h2>
-
-<p>
-Aprovecha nuestras ofertas especiales
-</p>
-
-</div>
-
-<div class="promo-grid">
-
-<div class="promo-card">
-
-<div class="promo-badge">
-🔥 MÁS VENDIDO
-</div>
-
-<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900">
-
-<div class="promo-info">
-
-<h3>
-Combo Familiar
-</h3>
-
-<p>
-Pizza grande + Coca-Cola + Papas.
-</p>
-
-<div class="old-price">
-$99.900
-</div>
-
-<div class="promo-price">
-$79.900
-</div>
-
-<button class="order-btn"
-onclick="addPromoToCart('Combo Familiar',79900,'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900')">
-ORDENAR
-</button>
-
-</div>
-
-</div>
-
-<div class="promo-card">
-
-<div class="promo-badge">
-⚡ 2x1
-</div>
-
-<img src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=900">
-
-<div class="promo-info">
-
-<h3>
-2x1 Hawaianas
-</h3>
-
-<p>
-Dos pizzas hawaianas por tiempo limitado.
-</p>
-
-<div class="old-price">
-$59.900
-</div>
-
-<div class="promo-price">
-$39.900
-</div>
-
-<button class="order-btn"
-onclick="addPromoToCart('2x1 Hawaianas',39900,'https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=900')">
-ORDENAR
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
+  <div class="container">
+    <div class="section-title">
+      <h2>PROMOCIONES <span>VIKINGOS</span></h2>
+      <p>Aprovecha nuestras ofertas especiales</p>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card">
+        <div class="promo-badge">🔥 MÁS VENDIDO</div>
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900" alt="Combo Familiar">
+        <div class="promo-info">
+          <h3>Combo Familiar</h3>
+          <p>Pizza grande + Coca-Cola 1.5L + Pan de ajo.</p>
+          <div class="old-price">$99.900</div>
+          <div class="promo-price">$79.900</div>
+          <button class="order-btn promo-add-btn" data-name="Combo Familiar" data-price="79900" data-img="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900">ORDENAR</button>
+        </div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-badge">⚡ 2x1</div>
+        <img src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=900" alt="2x1 Hawaianas">
+        <div class="promo-info">
+          <h3>2x1 Hawaianas</h3>
+          <p>Dos pizzas hawaianas medianas por tiempo limitado.</p>
+          <div class="old-price">$59.900</div>
+          <div class="promo-price">$39.900</div>
+          <button class="order-btn promo-add-btn" data-name="2x1 Hawaianas" data-price="39900" data-img="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=900">ORDENAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- VIDEO -->
-
 <section class="video-section" id="video">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>
-CONOCE
-<span>VIKINGOS</span>
-</h2>
-
-<p>
-Mira nuestro video especial
-</p>
-
-</div>
-
-<div class="video-container">
-
-<iframe 
-src="https://www.youtube.com/embed/wgs7eMrMNME"
-title="Video Vikingos Pizza"
-allowfullscreen>
-</iframe>
-
-</div>
-
-</div>
-
+  <div class="container">
+    <div class="section-title">
+      <h2>CONOCE <span>VIKINGOS</span></h2>
+      <p>Mira nuestro video especial</p>
+    </div>
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/wgs7eMrMNME" title="Video Vikingos Pizza" allowfullscreen></iframe>
+    </div>
+  </div>
 </section>
 
 <!-- CONTACTO -->
-
 <section class="contact" id="contacto">
-
-<div class="container contact-grid">
-
-<div class="contact-form">
-
-<h2>
-CONTACTA
-<span>NOS</span>
-</h2>
-
-<form>
-
-<input type="text" placeholder="Nombre completo">
-
-<input type="email" placeholder="Correo electrónico">
-
-<input type="text" placeholder="Teléfono">
-
-<textarea rows="5" placeholder="Mensaje"></textarea>
-
-<button>
-ENVIAR MENSAJE
-</button>
-
-</form>
-
-</div>
-
-<div class="contact-info">
-
-<div class="contact-item">
-📞 300 316 35 21
-</div>
-
-<div class="contact-item">
-📍 Soacha - Cundinamarca
-</div>
-
-<div class="contact-item">
-🕒 11:00am - 11:00pm
-</div>
-
-<div class="contact-map">
-
-<iframe src="https://www.google.com/maps?q=Soacha&output=embed"></iframe>
-
-</div>
-
-</div>
-
-</div>
-
+  <div class="container contact-grid">
+    <div class="contact-form">
+      <h2>CONTACTA<span>NOS</span></h2>
+      <form id="contactForm">
+        <input type="text" placeholder="Nombre completo" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <input type="text" placeholder="Teléfono" required>
+        <textarea rows="5" placeholder="Mensaje" required></textarea>
+        <button type="submit">ENVIAR MENSAJE</button>
+      </form>
+    </div>
+    <div class="contact-info">
+      <div class="contact-item">📞 300 316 35 21</div>
+      <div class="contact-item">📍 Soacha - Cundinamarca</div>
+      <div class="contact-item">🕒 11:00am - 11:00pm</div>
+      <div class="contact-map">
+        <iframe src="https://www.google.com/maps?q=Soacha&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- CHECKOUT -->
-
+<!-- MODAL CHECKOUT CON VALIDACIÓN (HU-01) -->
 <div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+      <h2>Finalizar Compra</h2>
+      <button type="button" class="close-cart" id="closeCheckoutBtn">✖</button>
+    </div>
+    <form id="checkoutForm" novalidate>
+      <input type="text" id="checkoutName" placeholder="Nombre completo" required>
+      <small class="error-text" id="nameError"></small>
 
-<div class="checkout-content">
+      <input type="tel" id="checkoutPhone" placeholder="Número de celular (10 dígitos, ej: 3003163521)" required>
+      <small class="error-text" id="phoneError"></small>
 
-<h2>
-Finalizar Compra
-</h2>
+      <input type="email" id="checkoutEmail" placeholder="Correo electrónico" required>
 
-<br>
+      <input type="text" id="checkoutAddress" placeholder="Dirección completa de entrega (ej: Cra 7 # 15-20)" required>
+      <small class="error-text" id="addressError"></small>
 
-<form id="checkoutForm">
+      <textarea rows="3" placeholder="Indicaciones adicionales"></textarea>
 
-<input type="text" placeholder="Nombre completo" required>
+      <select id="checkoutPayment" required>
+        <option value="">Método de pago</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Nequi">Nequi</option>
+        <option value="Daviplata">Daviplata</option>
+        <option value="Tarjeta">Tarjeta</option>
+      </select>
+      <small class="error-text" id="paymentError"></small>
 
-<input type="text" placeholder="Número de teléfono" required>
-
-<input type="email" placeholder="Correo electrónico" required>
-
-<input type="text" placeholder="Dirección de entrega" required>
-
-<textarea rows="4" placeholder="Indicaciones adicionales"></textarea>
-
-<select required>
-
-<option value="">
-Método de pago
-</option>
-
-<option>
-Efectivo
-</option>
-
-<option>
-Nequi
-</option>
-
-<option>
-Daviplata
-</option>
-
-<option>
-Tarjeta
-</option>
-
-</select>
-
-<button type="submit" class="pay-btn">
-CONFIRMAR PEDIDO
-</button>
-
-</form>
-
-</div>
-
+      <button type="submit" class="pay-btn">CONFIRMAR PEDIDO</button>
+    </form>
+  </div>
 </div>
 
 <!-- COMPRA EXITOSA -->
-
 <div class="success-modal" id="successModal">
-
-<div class="success-content">
-
-<div class="success-icon">
-🎉
+  <div class="success-content">
+    <div class="success-icon">🎉</div>
+    <h2>¡Felicitaciones por tu compra!</h2>
+    <p>Para nosotros es un placer atenderte. Tu pedido fue recibido correctamente.</p>
+    <button class="back-home-btn" id="backHomeBtn">VOLVER AL INICIO</button>
+  </div>
 </div>
-
-<h2>
-¡Felicitaciones por tu compra!
-</h2>
-
-<p>
-Para nosotros es un placer atenderte.
-Tu pedido fue recibido correctamente.
-</p>
-
-<button class="back-home-btn" onclick="goHome()">
-VOLVER AL INICIO
-</button>
-
-</div>
-
-</div>
-
-<!-- FOOTER -->
 
 <footer>
-
-<div class="container">
-
-© 2026 Vikingos Pizza
-
-</div>
-
+  <div class="container">© 2026 Vikingos Pizza – Todos los derechos reservados</div>
 </footer>
 
-<script>
-
-let cart = [];
-
-function toggleCart(){
-
-document
-.getElementById("cartSidebar")
-.classList.toggle("active");
-
-}
-
-function addToCart(button,name,price,image){
-
-const existing = cart.find(item => item.name === name);
-
-if(existing){
-
-existing.quantity++;
-
-}else{
-
-cart.push({
-name,
-price,
-image,
-quantity:1
-});
-
-}
-
-updateCart();
-
-const card = button.closest(".product-card");
-
-const message = card.querySelector(".added-message");
-
-message.classList.add("show");
-
-setTimeout(()=>{
-
-message.classList.remove("show");
-
-},1500);
-
-}
-
-function addPromoToCart(name,price,image){
-
-const existing = cart.find(item => item.name === name);
-
-if(existing){
-
-existing.quantity++;
-
-}else{
-
-cart.push({
-name,
-price,
-image,
-quantity:1
-});
-
-}
-
-updateCart();
-
-document
-.getElementById("cartSidebar")
-.classList.add("active");
-
-}
-
-function updateCart(){
-
-const cartItems = document.getElementById("cartItems");
-const cartCount = document.getElementById("cartCount");
-const cartTotal = document.getElementById("cartTotal");
-
-cartItems.innerHTML = "";
-
-if(cart.length === 0){
-
-cartItems.innerHTML = `
-<p class="empty-cart">
-Tu carrito está vacío
-</p>
-`;
-
-cartCount.innerText = 0;
-cartTotal.innerText = "$0";
-
-return;
-
-}
-
-let total = 0;
-let count = 0;
-
-cart.forEach((item,index)=>{
-
-total += item.price * item.quantity;
-count += item.quantity;
-
-cartItems.innerHTML += `
-
-<div class="cart-item">
-
-<img src="${item.image}">
-
-<div class="cart-info">
-
-<h4>${item.name}</h4>
-
-<div class="cart-price">
-$${item.price.toLocaleString()}
-</div>
-
-<div class="quantity-controls">
-
-<button onclick="changeQuantity(${index},-1)">
--
-</button>
-
-<span>${item.quantity}</span>
-
-<button onclick="changeQuantity(${index},1)">
-+
-</button>
-
-<button class="remove-btn"
-onclick="removeItem(${index})">
-🗑
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-cartCount.innerText = count;
-
-cartTotal.innerText = "$" + total.toLocaleString();
-
-}
-
-function changeQuantity(index,change){
-
-cart[index].quantity += change;
-
-if(cart[index].quantity <= 0){
-
-cart.splice(index,1);
-
-}
-
-updateCart();
-
-}
-
-function removeItem(index){
-
-cart.splice(index,1);
-
-updateCart();
-
-}
-
-function openCheckout(){
-
-if(cart.length === 0){
-
-alert("Tu carrito está vacío");
-
-return;
-
-}
-
-document
-.getElementById("checkoutModal")
-.classList.add("active");
-
-}
-
-document
-.getElementById("checkoutForm")
-.addEventListener("submit",function(e){
-
-e.preventDefault();
-
-document
-.getElementById("checkoutModal")
-.classList.remove("active");
-
-cart = [];
-
-updateCart();
-
-document
-.getElementById("successModal")
-.classList.add("active");
-
-this.reset();
-
-});
-
-function goHome(){
-
-document
-.getElementById("successModal")
-.classList.remove("active");
-
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
-
-}
-
-</script>
-
+<script src="js/menu.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
