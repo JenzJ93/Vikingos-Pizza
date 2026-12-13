@@ -48,8 +48,30 @@ function getSelectedOptions(triggerElement) {
   return { size, dough };
 }
 
-function addToCart(button, name, price, image, options = null) {
-  const { size, dough } = options || getSelectedOptions(button);
+function addToCart(buttonOrObj, name, price, image, options = null) {
+  // Soporte cuando menu.js o app.js envían un objeto { key, name, price, image }
+  if (buttonOrObj && typeof buttonOrObj === "object" && !buttonOrObj.nodeType) {
+    const itemKey = buttonOrObj.key || buttonOrObj.name;
+    const existing = cart.find((item) => item.key === itemKey);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({
+        key: itemKey,
+        name: buttonOrObj.name,
+        price: Number(buttonOrObj.price),
+        image: buttonOrObj.image,
+        size: buttonOrObj.size || "Estándar",
+        dough: buttonOrObj.dough || "Tradicional",
+        quantity: 1
+      });
+    }
+    updateCart();
+    return;
+  }
+
+  // Soporte cuando se envía como parámetros individuales
+  const { size, dough } = options || getSelectedOptions(buttonOrObj);
   const itemKey = `${name}__${size}__${dough}`;
 
   const existing = cart.find((item) => item.key === itemKey);
@@ -70,8 +92,8 @@ function addToCart(button, name, price, image, options = null) {
 
   updateCart();
 
-  if (button) {
-    const card = button.closest(".product-card");
+  if (buttonOrObj) {
+    const card = buttonOrObj.closest(".product-card");
     const message = card ? card.querySelector(".added-message") : null;
     if (message) {
       message.classList.add("show");
@@ -227,6 +249,11 @@ function removeItem(index) {
   updateCart();
 }
 
+function clearCart() {
+  cart = [];
+  updateCart();
+}
+
 function openCheckout() {
   if (cart.length === 0) {
     alert("Tu carrito está vacío");
@@ -249,29 +276,3 @@ function goHome() {
     behavior: "smooth"
   });
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-  const checkoutForm = document.getElementById("checkoutForm");
-  if (checkoutForm) {
-    checkoutForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const checkoutModal = document.getElementById("checkoutModal");
-      if (checkoutModal) {
-        checkoutModal.classList.remove("active");
-      }
-
-      cart = [];
-      updateCart();
-
-      const successModal = document.getElementById("successModal");
-      if (successModal) {
-        successModal.classList.add("active");
-      }
-
-      this.reset();
-    });
-  }
-
-  updateCart();
-});
